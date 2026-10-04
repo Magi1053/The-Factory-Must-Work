@@ -1,15 +1,16 @@
-# Create: The Factory Must WORK (TFMG:CE build)
-
-![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62B47A)
-![NeoForge](https://img.shields.io/badge/Loader-NeoForge-D7A65F)
-![License: MIT](https://img.shields.io/badge/License-MIT-blue)
-![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-orange)
+<div align="center">
+  <img src="https://github.com/FluffyCommando/The-Factory-Must-Work/blob/main/logo.png" width="100">
+  <h1>Create: The Factory Must WORK!</h1>
+  <a href="https://github.com/FluffyCommando/The-Factory-Must-Work/releases/tag/2.1.1"><picture><img alt="Latest Release" src="https://img.shields.io/badge/Version-2.1.1-orange"></picture></a>
+  <br>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/tfmw"><picture><source srcset="https://img.shields.io/badge/CurseForge-202830?style=for-the-badge&logo=curseforge" media="(prefers-color-scheme: dark)"><img src="https://img.shields.io/badge/CurseForge-white?style=for-the-badge&logo=curseforge" alt="CurseForge"></picture></a>
+</div>
 
 A NeoForge addon for [The Factory Must Grow](https://www.curseforge.com/minecraft/mc-mods/tfmg) (TFMG), a [Create](https://www.curseforge.com/minecraft/mc-mods/create) addon. Adds a reworked oil extraction chain built around a new Steam fluid, plus a large collection of bug fixes for TFMG itself — multiblock reliability issues, missing pipe/fluid connectivity, crash loops, incorrect electrical/mechanical behavior, and JEI display bugs.
 
 Packaged as its own mod jar rather than a fork of TFMG — bug fixes are applied via Mixin at runtime, so TFMG's own jar is never touched or recompiled.
 
-> **This is the lighter build for TFMG: Community Edition 1.3.2+.** It carries every new feature, but only the bug fixes TFMG:CE hasn't already fixed itself. For original TFMG 1.2.x, use the standard **TFMW** build instead. This build refuses to load without TFMG:CE.
+> **This is the lighter build for TFMG: Community Edition 1.3.2+.** It carries every new feature, but only the bug fixes TFMG:CE hasn't already fixed itself. For original TFMG 1.2.x, use the standard [TFMG](https://github.com/FluffyCommando/The-Factory-Must-Work) build instead. This build refuses to load without TFMG:CE.
 
 ## Requirements
 
