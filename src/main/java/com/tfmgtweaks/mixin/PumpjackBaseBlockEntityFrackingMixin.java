@@ -11,16 +11,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -85,24 +82,6 @@ public abstract class PumpjackBaseBlockEntityFrackingMixin implements ITFMGTweak
     private void tfmgtweaks$tickSteamProcessing(CallbackInfo ci) {
         if (tfmgtweaks$frackingCore != null) {
             tfmgtweaks$frackingCore.tickProcessing();
-        }
-    }
-
-    /** Whether the oil tank has filled since this block entity was created. */
-    @Unique
-    private boolean tfmgtweaks$hasEverHadOil = false;
-
-    /** Invalidates capabilities once, when the oil tank first fills, so connected pipes can drain it. */
-    @Inject(method = "onFluidStackChanged", at = @At("HEAD"))
-    private void tfmgtweaks$invalidateCapabilitiesOnFluidChange(FluidStack newFluidStack, CallbackInfo ci) {
-        if (tfmgtweaks$hasEverHadOil || newFluidStack.getAmount() <= 0) {
-            return;
-        }
-        tfmgtweaks$hasEverHadOil = true;
-        PumpjackBaseBlockEntity self = (PumpjackBaseBlockEntity) (Object) this;
-        Level level = self.getLevel();
-        if (level != null && !level.isClientSide) {
-            level.invalidateCapabilities(self.getBlockPos());
         }
     }
 

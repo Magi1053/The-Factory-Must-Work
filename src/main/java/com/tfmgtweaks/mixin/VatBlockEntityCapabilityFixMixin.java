@@ -1,16 +1,12 @@
 package com.tfmgtweaks.mixin;
 
 import com.drmangotea.tfmg.content.machinery.vat.base.VatBlockEntity;
-import com.drmangotea.tfmg.mixin.accessor.TankSegmentAccessor;
 import com.drmangotea.tfmg.recipes.VatMachineRecipe;
-import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
-import com.simibubi.create.foundation.fluid.SmartFluidTank;
 import com.tfmgtweaks.vat.VatInputOnlyItemWrapper;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -22,42 +18,17 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Restricts item insertion to the vat's input slots and invalidates capabilities on first output.
+ * Restricts item insertion to the vat's input slots.
  * Prefers the most specific matching recipe and re-checks it every lazyTick.
  */
 @Mixin(VatBlockEntity.class)
 public abstract class VatBlockEntityCapabilityFixMixin {
-    @Unique
-    private boolean tfmgtweaks$hasEverHadOutput = false;
 
     @Inject(method = "getNewItemCapability", at = @At("RETURN"), cancellable = true)
     private void tfmgtweaks$restrictItemInsertToInput(CallbackInfoReturnable<IItemHandlerModifiable> cir) {
         VatBlockEntity self = (VatBlockEntity) (Object) this;
         if (self.isController()) {
             cir.setReturnValue(new VatInputOnlyItemWrapper(self.inputInventory, self.outputInventory));
-        }
-    }
-
-    @Inject(method = "handleRecipe", at = @At("TAIL"))
-    private void tfmgtweaks$invalidateOnRecipeOutput(CallbackInfo ci) {
-        tfmgtweaks$maybeInvalidate();
-    }
-
-    private void tfmgtweaks$maybeInvalidate() {
-        if (tfmgtweaks$hasEverHadOutput) {
-            return;
-        }
-        VatBlockEntity self = (VatBlockEntity) (Object) this;
-        if (!self.isController() || self.getLevel() == null || self.getLevel().isClientSide) {
-            return;
-        }
-        for (SmartFluidTankBehaviour.TankSegment segment : self.outputTank.getTanks()) {
-            SmartFluidTank tank = ((TankSegmentAccessor) segment).tfmg$tank();
-            if (!tank.getFluid().isEmpty()) {
-                tfmgtweaks$hasEverHadOutput = true;
-                self.getLevel().invalidateCapabilities(self.getBlockPos());
-                return;
-            }
         }
     }
 
