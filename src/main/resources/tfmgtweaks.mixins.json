@@ -17,6 +17,7 @@
     "AirIntakeBlockEntityGasMixin",
     "accessor.AirIntakeBlockEntityAccessor",
     "VatBlockEntityCapabilityFixMixin",
+    "VatPackagerOutputMixin",
     "FluidTankBlockEntityRemoveControllerClientFixMixin",
     "PumpjackBaseBlockEntityMixin",
     "PumpjackBaseBlockEntityFrackingMixin",
